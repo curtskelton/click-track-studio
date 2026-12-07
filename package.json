@@ -1,12 +1,12 @@
 {
   "name": "click-track-studio",
   "productName": "Click Track Studio",
-  "version": "2.0.0-beta.1",
+  "version": "2.0.0-beta.2",
   "description": "Music-synced lighting hits, exported as an XML sequence.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win --publish never",
+    "dist": "node tools/get-ffmpeg.js && electron-builder --win --publish never",
     "release": "node tools/release.js"
   },
   "author": "curtskelton",
@@ -43,6 +43,17 @@
       "build/icon.ico",
       "build/icon.png",
       "build/start-logo.png"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "ffmpeg.exe",
+          "FFMPEG-LICENSE.txt",
+          "FFMPEG-VERSION.txt"
+        ]
+      }
     ],
     "win": {
       "target": [

@@ -17,7 +17,10 @@ updater.js           Updates for the installed app (electron-updater, GitHub Rel
 diagnostics.js       Diagnostics Log, crash / freeze recovery, Hardware Acceleration
 fileAssociation.js   .cts / .clicktrack registration (HKCU), checked at every start
                      (skipped when CTS_APP is set, i.e. under the test suite)
-videoProxies.js      FFmpeg: video info, making proxies, reading frames
+videoProxies.js      FFmpeg: video info, making proxies, reading frames. findFfmpeg: bin\ffmpeg.exe
+                     (folder version), resources\bin\ffmpeg.exe (installed app), else the PATH
+bin/ffmpeg.exe       FFmpeg for the installer (not in Git: too big). tools/get-ffmpeg.js downloads
+                     one pinned version and checks its checksum; release / dist run it
 previewEncoder.js    Export Video: frames in, FFmpeg writes the .mp4
 build/icon.png, .ico, icon-small.png  App and file icon, top-bar logo (drawn by tools/make-icon.js)
 build/start-logo.png   The 3D logo on the start screen (drawn by tools/make-start-logo.js)
@@ -143,16 +146,17 @@ The installed app finds new ones through `latest.yml`, which every release carri
 
 To make a new release:
 
-1. Bump `"version"` in package.json (2.0.0-beta.1 → 2.0.0-beta.2; it shows as "Beta 2.2").
-2. Bump the window title by hand: main.js, src/index.html, src/ui/projectPanel.js
-   (and the README heading).
-3. Run the tests (`sh run-suite.sh "<app folder>" full` in CTS Tests).
-4. Commit and push (the release is tagged on what's on GitHub; the script checks).
-5. `npm run release` (tools/release.js): builds the installer, then makes the GitHub
+1. Bump `"version"` in package.json (2.0.0-beta.2 → 2.0.0-beta.3; it shows as "Beta 2.3").
+   The window title, status bar and start screen follow it.
+2. Run the tests (`sh run-suite.sh "<app folder>" full` in CTS Tests).
+3. Commit and push (the release is tagged on what's on GitHub; the script checks).
+4. `npm run release` (tools/release.js): builds the installer, then makes the GitHub
    release with the GitHub CLI and uploads the installer, its .blockmap and latest.yml.
    Needs the GitHub CLI signed in (`gh auth login`). If a run stops halfway, run it
    again: it replaces the files on the release that's already there.
 
 `npm run dist` builds the installer into dist\ without uploading (to try it first).
+Both get FFmpeg first (tools/get-ffmpeg.js → bin\), and the installer carries it in
+resources\bin (package.json → build → extraResources).
 Installed apps pick the release up at their next check. The installer isn't signed, so
 Windows shows an "unknown publisher" warning the first time.

@@ -104,7 +104,7 @@ function createWindow() {
     backgroundColor: '#0c0c0c',
     // The app's logo (made by tools/make-icon.js): taskbar, window corner, Alt+Tab.
     icon: path.join(__dirname, 'build', process.platform === 'win32' ? 'icon.ico' : 'icon.png'),
-    title: 'Click Track Studio Beta 2.1',
+    title: 'Click Track Studio', // (the page adds the version: projectPanel.js)
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,       // page and preload can't mess with each other

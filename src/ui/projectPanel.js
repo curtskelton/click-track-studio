@@ -19,6 +19,7 @@ import * as audioFiles from '../audio/audioFiles.js';
 import { estimateBpm } from '../audio/clickDetect.js';
 import { FPS_OPTIONS } from '../util/time.js';
 import { basename } from '../util/path.js';
+import { versionLabel } from './newProjectDialog.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -196,11 +197,15 @@ export function initProjectPanel({ engine }) {
 
   // ---------- Project name (panel header + window title) ----------
 
+  // The window title ends with the version ("Beta 2.2"), read from package.json.
+  let appLabel = '';
+  window.api?.appVersion?.().then((v) => { appLabel = versionLabel(v); renderName(); }).catch(() => { /* not important */ });
+
   function renderName() {
     const name = store.projectPath ? basename(store.projectPath) : 'Untitled';
     $('project-name').textContent = `${name}${store.dirty ? ' •' : ''}`;
     $('project-name').title = store.projectPath || 'Unsaved';
-    document.title = `${store.dirty ? '• ' : ''}${name} · Click Track Studio Beta 2.1`;
+    document.title = `${store.dirty ? '• ' : ''}${name} · Click Track Studio${appLabel ? ` ${appLabel}` : ''}`;
   }
 
   // ---------- Keep in sync with the project ----------

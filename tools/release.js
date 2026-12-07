@@ -2,13 +2,14 @@
 // GitHub Releases page (github.com/curtskelton/click-track-studio/releases), where
 // everyone's installed app finds it (updater.js).
 //
-//   1. Bump "version" in package.json (2.0.0-beta.1 → 2.0.0-beta.2: "Beta 2.1" → "Beta 2.2"),
-//      and the window title in main.js, src/index.html and src/ui/projectPanel.js.
+//   1. Bump "version" in package.json (2.0.0-beta.2 → 2.0.0-beta.3: "Beta 2.2" → "Beta 2.3").
+//      The window title, status bar and start screen follow it.
 //   2. Commit and push (the release is tagged on what's on GitHub).
 //   3. npm run release
 //
-// electron-builder only builds (dist\); the GitHub CLI ("gh auth login" once on this
-// computer) makes the release and uploads the installer, its .blockmap and latest.yml.
+// It gets FFmpeg first (tools/get-ffmpeg.js). electron-builder only builds (dist\); the
+// GitHub CLI ("gh auth login" once on this computer) makes the release and uploads the
+// installer, its .blockmap and latest.yml.
 // If the release is already there (a run that stopped halfway), the files are replaced.
 
 const { execFileSync, spawnSync } = require('node:child_process');
@@ -38,6 +39,10 @@ const m = /^(\d+)\.\d+\.\d+-beta\.(\d+)$/.exec(version);
 const title = m ? `Beta ${m[1]}.${m[2]}` : version.replace(/\.0$/, '');
 const tag = `v${version}`;
 console.log(`Releasing ${title} (${version})…`);
+
+// FFmpeg goes in the installer (bin\ffmpeg.exe; downloaded once, not in the repo)
+const ff = spawnSync(process.execPath, [path.join(__dirname, 'get-ffmpeg.js')], { cwd: root, stdio: 'inherit' });
+if (ff.status !== 0 || !fs.existsSync(path.join(root, 'bin', 'ffmpeg.exe'))) stop('Couldn\'t get FFmpeg.');
 
 // Build (with node directly, no shell: the folder path has spaces)
 const builder = path.join(root, 'node_modules', 'electron-builder', 'cli.js');

@@ -1,4 +1,4 @@
-# Click Track Studio Beta 2.1
+# Click Track Studio
 
 Place lighting hits in time with a song, preview them, and export them as an XML
 sequence (FCP 7 XML) to import into your editing software.
@@ -35,6 +35,12 @@ npm start
 
 This version doesn't update itself. Making a release: see DEVELOPER.md → Releases.
 
+### Credits
+
+The installed app includes [FFmpeg](https://ffmpeg.org) (GPL v3; the Windows build from
+[gyan.dev](https://www.gyan.dev/ffmpeg/builds/), whose page links its source). Its
+license is in the app's `resources\bin` folder.
+
 The start screen shows the logo, **New Project** (frame rate, size, number of layers)
 on the left and your **Recent Projects** on the right, with **Open Project…** (and
 **Recover Autosave** when there is one) under the list. Enter opens the highlighted
@@ -45,8 +51,10 @@ app's name, starts the tour.
 `.cts` project files open in Click Track Studio when double-clicked. The app sets this
 up on its own each time it starts.
 
-**Light pass videos and Export Video need FFmpeg.** Without it, videos are skipped and
-the app says so.
+**FFmpeg** (the free video tool behind light pass videos and Export Video) comes with
+the installed app. The folder version uses `bin\ffmpeg.exe` (get it with
+`node tools/get-ffmpeg.js`) or one already on the computer. Without any, videos are
+skipped and the app says so.
 
 ## Tour
 
