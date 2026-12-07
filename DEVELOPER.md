@@ -147,10 +147,11 @@ To make a new release:
 2. Bump the window title by hand: main.js, src/index.html, src/ui/projectPanel.js
    (and the README heading).
 3. Run the tests (`sh run-suite.sh "<app folder>" full` in CTS Tests).
-4. `npm run release` (tools/release.js): builds the installer and uploads it, with
-   latest.yml and the .blockmap, to a new GitHub release. Needs the GitHub CLI signed in
-   (`gh auth login`).
-5. Commit and push.
+4. Commit and push (the release is tagged on what's on GitHub; the script checks).
+5. `npm run release` (tools/release.js): builds the installer, then makes the GitHub
+   release with the GitHub CLI and uploads the installer, its .blockmap and latest.yml.
+   Needs the GitHub CLI signed in (`gh auth login`). If a run stops halfway, run it
+   again: it replaces the files on the release that's already there.
 
 `npm run dist` builds the installer into dist\ without uploading (to try it first).
 Installed apps pick the release up at their next check. The installer isn't signed, so
