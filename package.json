@@ -1,0 +1,77 @@
+{
+  "name": "click-track-studio",
+  "productName": "Click Track Studio",
+  "version": "2.0.0-beta.1",
+  "description": "Music-synced lighting hits, exported as an XML sequence.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "node tools/release.js"
+  },
+  "author": "curtskelton",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/curtskelton/click-track-studio.git"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.curtskelton.clicktrackstudio",
+    "productName": "Click Track Studio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "installer"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.js",
+      "diagnostics.js",
+      "fileAssociation.js",
+      "previewEncoder.js",
+      "videoProxies.js",
+      "package.json",
+      "src/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "build/start-logo.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Click-Track-Studio-Setup-${version}.${ext}",
+      "shortcutName": "Click Track Studio",
+      "uninstallDisplayName": "Click Track Studio",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "curtskelton",
+        "repo": "click-track-studio",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
